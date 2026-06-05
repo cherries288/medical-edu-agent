@@ -107,8 +107,8 @@ export function matchQueryLocal(
   const scored: MatchResult[] = knowledgeBase.map(item => ({
     item,
     score: scoreItem(item, queryTokens, scenario),
-    identityVariant: item.identityContext[identity]
-      ? { answer: item.identityContext[identity]!.answer, followUps: item.identityContext[identity]!.followUps }
+    identityVariant: item.identityContext?.[identity]
+      ? { answer: item.identityContext?.[identity]!.answer, followUps: item.identityContext?.[identity]!.followUps }
       : undefined,
   }))
 
@@ -221,8 +221,8 @@ export async function matchQueryHybrid(
     const scored: MatchResult[] = knowledgeBase.map(item => ({
       item,
       score: scoreItem(item, queryTokens, scenario),
-      identityVariant: item.identityContext[identity]
-        ? { answer: item.identityContext[identity]!.answer, followUps: item.identityContext[identity]!.followUps }
+      identityVariant: item.identityContext?.[identity]
+        ? { answer: item.identityContext?.[identity]!.answer, followUps: item.identityContext?.[identity]!.followUps }
         : undefined,
     }))
     scored.sort((a, b) => b.score - a.score)

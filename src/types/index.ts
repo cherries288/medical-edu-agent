@@ -287,7 +287,7 @@ export interface QAItem {
   keywords: string[];
   patterns: string[];
   scenarios: QAScenario[];
-  identityContext: Partial<Record<UserIdentity, { answer: string; followUps: string[] }>>;
+  identityContext?: Partial<Record<UserIdentity, { answer: string; followUps: string[] }>>;
   defaultAnswer: string;
   defaultFollowUps: string[];
   sources: Source[];
